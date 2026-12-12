@@ -1,0 +1,8 @@
+{
+  "name": "@mw/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebSocket protocol types shared by server and web (types only, no runtime code)",
+  "types": "src/index.ts",
+  "main": "src/index.ts"
+}

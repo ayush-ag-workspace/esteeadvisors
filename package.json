@@ -1,0 +1,28 @@
+{
+  "name": "market-watch",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Real-Time Market Watch: React + Vite frontend, NestJS WebSocket backend",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"npm:dev -w apps/server\" \"npm:dev -w apps/web\"",
+    "build": "npm run build -w apps/server && npm run build -w apps/web",
+    "start": "concurrently -k -n server,web -c blue,magenta \"npm:start -w apps/server\" \"npm:preview -w apps/web\"",
+    "test": "npm test -w apps/server && npm test -w apps/web",
+    "typecheck": "npm run typecheck -w apps/server && npm run typecheck -w apps/web",
+    "loadtest": "npm run loadtest -w apps/server --",
+    "faulttest": "npm run faulttest -w apps/server --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "overrides": {
+    "ws": "^8.23.2"
+  }
+}

@@ -1,0 +1,136 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--header-h);
+  padding: 0 var(--header-pad-x);
+  background: var(--c-header);
+  color: var(--c-header-text);
+  flex: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-header-meta);
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-live);
+}
+.live {
+  background: var(--c-live);
+  box-shadow: 0 0 0 0 rgba(1, 194, 118, 0.5);
+  animation: live-pulse 2s ease-out infinite;
+}
+.connecting,
+.reconnecting {
+  background: var(--c-warn);
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(1, 194, 118, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(1, 194, 118, 0);
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 15px;
+  background: var(--c-header-divider);
+}
+
+.clock {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--c-header-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.refresh {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 -8px 0 17px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-header-text);
+  cursor: pointer;
+}
+.refresh:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.spinning svg {
+  animation: spin 0.6s ease-in-out;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .brand {
+    gap: 12px;
+  }
+  .logo {
+    width: 26px;
+    height: 26px;
+  }
+  .date {
+    display: none;
+  }
+  .divider {
+    margin: 0 10px;
+  }
+  .status {
+    gap: 7px;
+  }
+  .refresh {
+    margin-left: 6px;
+  }
+}
+
+@media (max-width: 350px) {
+  .statusText {
+    display: none;
+  }
+}

@@ -1,0 +1,13 @@
+/*
+ * The dashboard fills the whole viewport, edge to edge. (The margin and rounded
+ * card in the reference image were screenshot framing, not part of the design.)
+ * The table scrolls inside it when there are more rows than fit.
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--c-surface);
+  padding-bottom: env(safe-area-inset-bottom);
+}

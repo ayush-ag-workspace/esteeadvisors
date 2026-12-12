@@ -1,0 +1,99 @@
+/*
+ * Design tokens taken from the reference mock-up
+ * (docs/reference/market-watch-reference.png: a 1000px-wide card shown at 1.5x).
+ * Colours were sampled from the image; sizes are the measured px / 1.5.
+ */
+:root {
+  /* colour */
+  --c-page: #f6f7fd;
+  --c-surface: #ffffff;
+  --c-header: #1b243f;
+  --c-header-text: #f7f9fd;
+  --c-header-subtle: #d9dce8;
+  --c-header-divider: rgba(217, 220, 232, 0.45);
+  --c-brand: #667afb;
+  --c-brand-strong: #4f63f0;
+  --c-live: #01c276;
+  --c-warn: #f5a524;
+  --c-offline: #f0383f;
+
+  --c-text: #0b132f;
+  --c-text-muted: #5b6384;
+  --c-th-text: #273569;
+  --c-icon: #354278;
+  --c-sort-icon: #9fa7c5;
+
+  --c-border: #e5e9f7;
+  --c-border-strong: #cfd5ec;
+  --c-row-border: #f0f2f8;
+  --c-col-border: #eef0f6;
+  --c-th-bg: #f3f4f9;
+  --c-row-hover: #fafbff;
+  --c-chip-bg: #eff0fa;
+  --c-chip-x: #273468;
+  --c-option-active: #f3f5ff;
+
+  --c-up: #0a9f5c;
+  --c-down: #f0383f;
+  --c-flash-up: rgba(10, 159, 92, 0.14);
+  --c-flash-down: rgba(240, 56, 63, 0.13);
+
+  --c-scroll-track: #ececf4;
+  --c-scroll-thumb: #a5a7b6;
+  --c-skeleton: #edf0f7;
+
+  /* type */
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-title: 22px;
+  --fs-body: 14px;
+  --fs-symbol: 15px;
+  --fs-th: 14px;
+  --fs-chip: 14px;
+  --fs-header-meta: 14px;
+  --lh-body: 20px;
+
+  /* layout */
+  --header-h: 57px;
+  --header-pad-x: 24px;
+  --filter-pad-x: 20px;
+  --filter-pad-y: 18px;
+  --select-h: 41px;
+  --chip-h: 27px;
+  --th-h: 46px;
+  --row-h: 40px;
+  --cell-pad-x: 11px;
+  --first-cell-pad-l: 20px;
+
+  /* sticky column widths (other columns are fixed in columns.tsx) */
+  --col-symbol: 128px;
+  --col-company: 152px;
+  --col-ltp: 93px;
+
+  --shadow-popover: 0 12px 32px rgba(27, 36, 63, 0.16), 0 2px 6px rgba(27, 36, 63, 0.06);
+  --shadow-sticky-edge: 6px 0 8px -6px rgba(27, 36, 63, 0.22);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --fs-title: 18px;
+    --fs-body: 13px;
+    --fs-symbol: 13px;
+    --fs-th: 12.5px;
+    --fs-chip: 13px;
+    --fs-header-meta: 12.5px;
+    --lh-body: 17px;
+
+    --header-h: 52px;
+    --header-pad-x: 16px;
+    --filter-pad-x: 16px;
+    --filter-pad-y: 12px;
+    --th-h: 42px;
+    --row-h: 44px;
+    --cell-pad-x: 8px;
+    --first-cell-pad-l: 12px;
+
+    --col-symbol: 102px;
+    --col-company: 96px;
+    --col-ltp: 86px;
+  }
+}

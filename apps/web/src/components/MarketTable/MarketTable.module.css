@@ -1,0 +1,281 @@
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-top: 1px solid var(--c-row-border);
+}
+
+/* One container scrolls both ways, so sticky top and left work together. */
+.scroller {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-x: contain; /* don't trigger browser back-swipe on mobile */
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+.scroller:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c-brand);
+}
+
+/* Scrollbar styled like the reference: thin, rounded, grey thumb on a light track. */
+.scroller::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroller::-webkit-scrollbar-track {
+  background: var(--c-scroll-track);
+  border-radius: 8px;
+  margin: 0 20px;
+}
+.scroller::-webkit-scrollbar-thumb {
+  background: var(--c-scroll-thumb);
+  border-radius: 8px;
+}
+.scroller::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scroller {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-scroll-thumb) var(--c-scroll-track);
+  }
+}
+
+.table {
+  table-layout: fixed;
+  border-collapse: separate; /* sticky cells lose their borders with `collapse` */
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- cells ---------------------------------------------------------------- */
+
+.th,
+.td {
+  padding: 0 var(--cell-pad-x);
+  text-align: left;
+  vertical-align: middle;
+  border-right: 1px solid var(--c-col-border);
+  border-bottom: 1px solid var(--c-row-border);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--th-h);
+  background: var(--c-th-bg);
+  color: var(--c-th-text);
+  font-size: var(--fs-th);
+  font-weight: 500;
+  border-bottom-color: transparent;
+}
+
+.td {
+  height: var(--row-h);
+  padding-top: 4px;
+  padding-bottom: 4px;
+  background: var(--c-surface);
+  font-size: var(--fs-body);
+}
+
+.row:hover .td {
+  background: var(--c-row-hover);
+}
+
+.firstCol {
+  padding-left: var(--first-cell-pad-l);
+  padding-right: 6px;
+}
+
+.filler {
+  padding: 0;
+  border-right: 0;
+}
+
+/* ---- sticky (frozen) columns ------------------------------------------------ */
+
+.sticky {
+  position: sticky;
+  z-index: 1;
+  overflow: visible; /* let the edge shadow show */
+}
+.th.sticky {
+  z-index: 3; /* top-left corner sits above everything */
+}
+.sticky0 {
+  left: 0;
+}
+.sticky1 {
+  left: var(--col-symbol);
+}
+.sticky2 {
+  left: calc(var(--col-symbol) + var(--col-company));
+}
+
+/* Shadow at the edge of the frozen area. A pseudo-element, so the cell's own box-shadow stays free for the price flash. */
+.stickyEdge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -9px;
+  bottom: 0;
+  width: 8px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(27, 36, 63, 0.1), rgba(27, 36, 63, 0));
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.scrolledX .stickyEdge::after {
+  opacity: 1;
+}
+
+/* ---- header content ----------------------------------------------------------------- */
+
+.thLabel {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--th-h);
+  margin: 0;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sortButton:focus-visible {
+  outline-offset: -2px;
+}
+
+.sortIcon {
+  flex: none;
+  fill: var(--c-sort-icon);
+}
+.sortIcon .sortActive {
+  fill: var(--c-th-text);
+}
+
+/* ---- cell content ---------------------------------------------------------------------- */
+
+.symbol {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--fs-symbol);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.company {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  line-height: var(--lh-body);
+}
+
+.ltp {
+  font-weight: 700;
+}
+
+.num {
+  font-weight: 400;
+}
+
+.change {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 500;
+}
+.arrow {
+  font-size: 0.68em;
+  position: relative;
+  top: -0.08em;
+}
+
+.up {
+  color: var(--c-up);
+}
+.down {
+  color: var(--c-down);
+}
+.flat {
+  color: var(--c-text-muted);
+}
+
+.spark {
+  display: block;
+}
+.trendEmpty {
+  display: block;
+  width: 64px;
+  height: 22px;
+}
+
+.skeleton {
+  display: inline-block;
+  width: 64px;
+  max-width: 100%;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--c-skeleton);
+  vertical-align: middle;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---- disconnected: last known values, dimmed ------------------------------------ */
+
+.stale .td > * {
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+/* ---- empty state ------------------------------------------------------------------------- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 40px 20px 48px;
+  color: var(--c-text-muted);
+  text-align: center;
+}
+.empty strong {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .change {
+    gap: 4px;
+  }
+  .sortButton {
+    padding-right: 0;
+  }
+}

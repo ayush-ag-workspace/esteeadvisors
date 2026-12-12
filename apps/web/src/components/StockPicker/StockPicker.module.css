@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: var(--filter-pad-y) var(--filter-pad-x);
+  background: var(--c-surface);
+  flex: none;
+}
+
+.label {
+  flex: none;
+  width: 117px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+@media (max-width: 640px) {
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .label {
+    width: auto;
+    font-size: 14px;
+  }
+}
